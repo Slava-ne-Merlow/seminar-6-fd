@@ -1,11 +1,10 @@
 package seminar.task01
 
-fun applyTwice(value: Int, operation: (Int) -> Int): Int {
-    TODO("Примените переданную функцию дважды")
-}
+fun applyTwice(value: Int, operation: (Int) -> Int): Int = operation(value).let {operation(it)}
 
 fun <T, R> transformList(values: List<T>, transform: (T) -> R): List<R> {
-    TODO("Преобразуйте каждый элемент списка")
+    val transformed: List<R> = values.map { transform(it) }
+    return transformed
 }
 
 fun normalizeName(name: String): String {
@@ -13,5 +12,5 @@ fun normalizeName(name: String): String {
 }
 
 fun normalizeNames(names: List<String>): List<String> {
-    TODO("Передайте ссылку на normalizeName в transformList")
+    return transformList(names, ::normalizeName)
 }
