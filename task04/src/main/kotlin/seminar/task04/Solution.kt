@@ -5,4 +5,6 @@ data class Receipt(val totalItems: Int, val totalCost: Long)
 
 fun receipt(lines: List<CartLine>): Receipt {
     TODO("Рассчитайте количество товаров и стоимость через fold")
+    //Main
+    //changees
 }
