@@ -1,5 +1,5 @@
 package seminar.task11
 
 fun firstAvailable(source: Sequence<String>, reserved: Set<String>): String? {
-    TODO("Решите задачу 11")
+    return source.map{it.trim()}.filter {!it.isEmpty()}.firstOrNull{it !in reserved}
 }
