@@ -4,9 +4,10 @@ data class Item(val name: String, val category: String?)
 data class Order(val customer: String, val items: List<Item>)
 
 fun allItems(orders: List<Order>): List<Item> {
-    TODO("Соберите позиции всех заказов в один список")
+    return orders.flatMap { it.items }
 }
 
 fun itemsByCategory(orders: List<Order>): Map<String, List<Item>> {
-    TODO("Сгруппируйте позиции заказов по категориям")
+    val item = allItems(orders)
+    return item.groupBy { it.category ?: "Без категории" }
 }
