@@ -1,5 +1,5 @@
 package seminar.task07
 
 fun badgeLabels(raw: List<String>): List<String> {
-    TODO("Решите задачу 07")
+    return raw.mapNotNull { it.trim() }.filter { it.isNotEmpty() }.map {"Гость: "+it}
 }
