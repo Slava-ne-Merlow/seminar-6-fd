@@ -13,5 +13,5 @@ fun normalizeName(name: String): String {
 }
 
 fun normalizeNames(names: List<String>): List<String> {
-    return names.map { normalizeName(it)}
+    return transformList(names, ::normalizeName)
 }
