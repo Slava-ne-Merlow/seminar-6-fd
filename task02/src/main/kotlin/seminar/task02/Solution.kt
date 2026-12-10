@@ -3,9 +3,11 @@ package seminar.task02
 data class Product(val name: String, val price: Int, val inStock: Boolean)
 
 fun affordableNames(products: List<Product>, maxPrice: Int): List<String> {
-    TODO("Получите названия доступных товаров в пределах бюджета")
+   val t =products.filter {it.price > maxPrice}
+    return t.map{it.name}
 }
 
 fun validScores(raw: List<String>): List<Int> {
-    TODO("Преобразуйте строки в допустимые баллы")
+    val n:List<Int?> = raw.map{it.trim().toIntOrNull()}
+    return n.filterNotNull().filter { it in 0..100}
 }
